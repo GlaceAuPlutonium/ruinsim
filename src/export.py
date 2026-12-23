@@ -6,6 +6,8 @@ from PIL import Image
 ATLAS_LAYOUT = (("X+", "X-", "Y+"),
                 ("Y-", "Z+", "Z-"))
 
+CHANNELS = ("moss", "soil", "mem", "porosity")
+
 def toUint8(a):
     # all four arrays in [0;1], guards against float drift
     return np.round(np.clip(a, 0, 1) * 255).astype(np.uint8)
@@ -33,3 +35,9 @@ def exportAtlas(object_id, faces, name, out_dir="maps"):
     folder = os.path.join(out_dir, object_id.replace("/", "_"))
     os.makedirs(folder, exist_ok=True)
     Image.fromarray(atlas).save(os.path.join(folder, f"{name}.png"))
+    return atlas
+
+def exportPacked(object_id, atlases, out_dir="maps"):
+    object_name = object_id.replace("/", "_")
+    rgba = np.dstack([atlases[name] for name in CHANNELS])
+    Image.fromarray(rgba).save(os.path.join(out_dir, object_name, f"{object_name}.png"))

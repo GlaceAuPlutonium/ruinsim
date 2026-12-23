@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from climate import DAYS_PER_YEAR, evap_et0, genClimate
-from export import exportAtlas, exportMaps
+from export import CHANNELS, exportAtlas, exportMaps, exportPacked
 from materials import gridDims, loadMaterial
 from model import posTemp_frac, step
 from render import LiveView, plotHistory
@@ -61,7 +61,7 @@ rain, pH, temp, tmin, tmax, hum, ghi, ws, wd = genClimate(n_days, rng_weather, r
 clim = {"rain": rain, "temp": temp, "tmin": tmin, "tmax": tmax, "hum": hum, "ghi": ghi, "ws": ws}
 
 results = {}
-objects = {}
+objects = {}    # object id -> {facing: maps}
 for face in scene.faces:
     hist, maps = simulateFace(face, scene.res, n_days, clim, live=(len(scene.faces)==1))
     results[face.id] = hist
@@ -71,10 +71,13 @@ for face in scene.faces:
     object_id = face.id.rsplit("/", 1)[0]
     faces = objects.setdefault(object_id, {})
     assert face.facing not in faces, f"{object_id}: two faces are facing {face.facing}"
-    faces[face.facing] = maps["porosity"]
+    faces[face.facing] = maps
 
 for object_id, faces in objects.items():
-    exportAtlas(object_id, faces, "porosity")
+    atlases = {}
+    for name in CHANNELS:
+        atlases[name] = exportAtlas(object_id, {facing: m[name] for facing, m in faces.items()}, name)
+    exportPacked(object_id, atlases)
 
 #for face_id, h in results.items():
 #    plotHistory(h, n_days, title=face_id)
