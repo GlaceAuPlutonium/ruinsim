@@ -235,17 +235,19 @@ wheels = [
 
 [[package]]
 name = "ruinsim"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "." }
 dependencies = [
     { name = "matplotlib" },
     { name = "numpy" },
+    { name = "unreal" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "numpy", specifier = ">=2.5.4" },
+    { name = "unreal", specifier = ">=0.1.1" },
 ]
 
 [[package]]
@@ -255,4 +257,13 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz", hash = "sha256:ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81", size = 34031, upload-time = "2024-12-04T17:35:28.174Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl", hash = "sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274", size = 11050, upload-time = "2024-12-04T17:35:26.475Z" },
+]
+
+[[package]]
+name = "unreal"
+version = "0.1.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/ae/ac/322553f7ddf92f6ba8407d49d4f861e52214b09d44ee0ba7570af470e233/unreal-0.1.1.tar.gz", hash = "sha256:0bf854d855d9f91dbbea5261c463a58d1fa689cef073553b8ad73c7a4307f90b", size = 1297, upload-time = "2020-10-08T03:19:12.204Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5f/aa/60805090e12b5ac70b8a195c2569666e3a06ef30749723caf1d316d238c8/unreal-0.1.1-py3-none-any.whl", hash = "sha256:b0cd5e9d42bbb6fb48aa37893c8ccc4664c7185c1afc951e539551a7145779d1", size = 2356, upload-time = "2020-10-08T03:19:10.669Z" },
 ]

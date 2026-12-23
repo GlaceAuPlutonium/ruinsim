@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from climate import DAYS_PER_YEAR, evap_et0, genClimate
-from export import exportMaps
+from export import exportAtlas, exportMaps
 from materials import gridDims, loadMaterial
 from model import posTemp_frac, step
 from render import LiveView, plotHistory
@@ -28,7 +28,7 @@ def faceRngs(face):
 
 def simulateFace(face, res, n_days, clim, live=False):
     rng_tex, rng_bio = faceRngs(face)
-    n_rows, n_cols, cell_h, cell_w = gridDims(face.length, face.width, scene.res)
+    n_rows, n_cols, cell_h, cell_w = gridDims(face.length, face.width, res)
     mat = loadMaterial(face.material, rng_tex, n_rows, n_cols, cell_h, cell_w)
 
     evap = evap_et0(np.arange(n_days), clim["temp"], clim["tmin"], clim["tmax"], clim["hum"], clim["ghi"], clim["ws"] * 4.87 / np.log(67.8 * 10 - 5.42), mat.albedo_fresh, scene.site.latitude, scene.site.altitude) * posTemp_frac(clim["tmin"], clim["tmax"])
@@ -51,7 +51,7 @@ def simulateFace(face, res, n_days, clim, live=False):
     return hist, maps
 
 
-YEARS = 20
+YEARS = 25
 
 scene = loadScene()
 n_days = DAYS_PER_YEAR * YEARS
@@ -61,12 +61,21 @@ rain, pH, temp, tmin, tmax, hum, ghi, ws, wd = genClimate(n_days, rng_weather, r
 clim = {"rain": rain, "temp": temp, "tmin": tmin, "tmax": tmax, "hum": hum, "ghi": ghi, "ws": ws}
 
 results = {}
+objects = {}
 for face in scene.faces:
     hist, maps = simulateFace(face, scene.res, n_days, clim, live=(len(scene.faces)==1))
     results[face.id] = hist
     np.savez(f"hist_{face.id.replace('/', '_')}.npz", **results[face.id])
     exportMaps(face, maps)
 
-for face_id, h in results.items():
-    plotHistory(h, n_days, title=face_id)
-plt.show()
+    object_id = face.id.rsplit("/", 1)[0]
+    faces = objects.setdefault(object_id, {})
+    assert face.facing not in faces, f"{object_id}: two faces are facing {face.facing}"
+    faces[face.facing] = maps["porosity"]
+
+for object_id, faces in objects.items():
+    exportAtlas(object_id, faces, "porosity")
+
+#for face_id, h in results.items():
+#    plotHistory(h, n_days, title=face_id)
+#plt.show()
