@@ -1,6 +1,6 @@
 # Time damage simulation and rendering engine
 
-Simulating the damages of time on actual human structures, with real world data and realistic decay 🌿 🏢 \
+Simulating the damages of time on actual human structures, with real world data and realistic decay 🌿 🏢
 
 ### **WIP**
 
@@ -11,7 +11,7 @@ I've always loved the The Last Of Us or Horizon Zero Dawn world aesthetic, build
 \
 That's the idea : Taking a normal building, passing it through an engine that simulates rain, weather, erosion, nature growing, materials deteriorating, structures failing and falling, etc.. and outputting a 3d environment you can explore and walk through.
 
-## How the program works
+## How the program works (outdated, need to rewrite)
 
 The simulation runs on a 100×100 grid (for now) representing a concrete slab, one step per day, for `YEARS` amount of years.
 

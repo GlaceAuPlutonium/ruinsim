@@ -1,8 +1,10 @@
 import json
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 
+_HERE = Path(__file__).parent
 
 @dataclass(eq=False)
 class Material:
@@ -40,7 +42,8 @@ def smoothNoise(sigma, rng, n_rows, n_cols, cell_h, cell_w):
     out = np.real(np.fft.ifft2(np.fft.fft2(white) * np.exp(-2 * (np.pi * sigma)**2 * k2)))
     return (out - out.mean()) / out.std()
 
-def loadMaterial(name, rng, n_rows, n_cols, cell_h, cell_w, path="materials.json"):
+def loadMaterial(name, rng, n_rows, n_cols, cell_h, cell_w, path=None):
+    path = path or (_HERE / "materials.json")
     d = json.load(open(path))[name]  # noqa: SIM115
     p = d["porosity"]
 
