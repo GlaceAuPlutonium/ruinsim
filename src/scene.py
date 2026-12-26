@@ -1,5 +1,9 @@
 import json
 from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
 
 
 @dataclass(frozen=True)
@@ -48,3 +52,13 @@ def loadScene(path="scene.json"):
                     rain_map=maps.get("rain"),
                 ))
     return Scene(Site(d["site"]["latitude"], d["site"]["altitude"]), d["resolution"], faces)
+
+def loadOpenMap(path, n_rows, n_cols):
+    """Bake-time rain openness (float32 0..1, row0 = top of face) -> sim grid.
+    Missing file = fully exposed, so old scenes keep working."""
+    if not path or not Path(path).is_file():
+        return np.ones((n_rows, n_cols), dtype=np.float32)
+    a = np.load(path)                                  # already 0..1 — no /255
+    img = Image.fromarray(a.astype(np.float32))
+    img = img.resize((n_cols, n_rows), Image.Resampling.BILINEAR)  # (W, H) order!
+    return np.asarray(img, dtype=np.float32)

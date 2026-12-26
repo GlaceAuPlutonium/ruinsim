@@ -8,7 +8,7 @@ from export import CHANNELS, exportAtlas, exportMaps, exportPacked
 from materials import gridDims, loadMaterial
 from model import faceRain, posTemp_frac, rainExposure, step
 from render import LiveView, plotHistory
-from scene import loadScene
+from scene import loadOpenMap, loadScene
 from seed import (
     SEED,
     rng_dtr,
@@ -34,6 +34,7 @@ def simulateFace(face, res, n_days, clim, live=False):
 
     irr = faceIrradiance(clim["ghi"], face.az_deg, face.alt_deg, scene.site.latitude)
     face_rain = clim["rain"] * rainExposure(face.alt_deg)
+    open_map = loadOpenMap(face.rain_map, n_rows, n_cols)
 
     evap = evap_et0(np.arange(n_days), clim["temp"], clim["tmin"], clim["tmax"], clim["hum"], clim["ghi"], irr, clim["ws"] * 4.87 / np.log(67.8 * 10 - 5.42), mat.albedo_fresh, scene.site.latitude, scene.site.altitude) * posTemp_frac(clim["tmin"], clim["tmax"])
 
@@ -44,7 +45,7 @@ def simulateFace(face, res, n_days, clim, live=False):
     view = LiveView(water, moss, soil, mat.porosity) if live else None
 
     for t in range(n_days):
-        water, wet_frac, water_memory, moss, soil = step(mat, face_rain[t], evap[t], clim["temp"][t], clim["hum"][t], irr[t], water, water_memory, moss, soil, rng_bio)
+        water, wet_frac, water_memory, moss, soil = step(mat, face_rain[t] * open_map, evap[t], clim["temp"][t], clim["hum"][t], irr[t], water, water_memory, moss, soil, rng_bio)
         moss_mean[t]=moss.mean()
         soil_mean[t]=soil.mean()
         if view and t % 360 == 0:
