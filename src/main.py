@@ -19,6 +19,7 @@ from seed import (
     rng_weather,
     rng_ws,
 )
+from solar import faceIrradiance
 
 
 def faceRngs(face):
@@ -31,7 +32,9 @@ def simulateFace(face, res, n_days, clim, live=False):
     n_rows, n_cols, cell_h, cell_w = gridDims(face.length, face.width, res)
     mat = loadMaterial(face.material, rng_tex, n_rows, n_cols, cell_h, cell_w)
 
-    evap = evap_et0(np.arange(n_days), clim["temp"], clim["tmin"], clim["tmax"], clim["hum"], clim["ghi"], clim["ws"] * 4.87 / np.log(67.8 * 10 - 5.42), mat.albedo_fresh, scene.site.latitude, scene.site.altitude) * posTemp_frac(clim["tmin"], clim["tmax"])
+    irr = faceIrradiance(clim["ghi"], face.az_deg, face.alt_deg, scene.site.latitude)
+
+    evap = evap_et0(np.arange(n_days), clim["temp"], clim["tmin"], clim["tmax"], clim["hum"], clim["ghi"], irr, clim["ws"] * 4.87 / np.log(67.8 * 10 - 5.42), mat.albedo_fresh, scene.site.latitude, scene.site.altitude) * posTemp_frac(clim["tmin"], clim["tmax"])
 
     shape = mat.porosity.shape
     water, water_memory, moss, soil = (np.zeros(shape) for _ in range(4))
@@ -40,7 +43,7 @@ def simulateFace(face, res, n_days, clim, live=False):
     view = LiveView(water, moss, soil, mat.porosity) if live else None
 
     for t in range(n_days):
-        water, wet_frac, water_memory, moss, soil = step(mat, clim["rain"][t], evap[t], clim["temp"][t], clim["hum"][t], clim["ghi"][t], water, water_memory, moss, soil, rng_bio)
+        water, wet_frac, water_memory, moss, soil = step(mat, clim["rain"][t], evap[t], clim["temp"][t], clim["hum"][t], irr[t], water, water_memory, moss, soil, rng_bio)
         moss_mean[t]=moss.mean()
         soil_mean[t]=soil.mean()
         if view and t % 360 == 0:
@@ -51,7 +54,7 @@ def simulateFace(face, res, n_days, clim, live=False):
     return hist, maps
 
 
-YEARS = 25
+YEARS = 20
 
 scene = loadScene()
 n_days = DAYS_PER_YEAR * YEARS

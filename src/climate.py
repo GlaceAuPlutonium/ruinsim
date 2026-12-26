@@ -182,12 +182,12 @@ def extraRad(day, lat):
 def esat(T): # saturation vapour pressure, kPa (Magnus / FAO-56 eq.11)
     return 0.6108 * np.exp(17.27 * T / (T + 237.3))
 
-def evap_et0(day, temp, tmin, tmax, hum, ghi, wsu2, albedo, lat, alt): # mm.day, FAO-56 Penman-Monteith
+def evap_et0(day, temp, tmin, tmax, hum, ghi, irr, wsu2, albedo, lat, alt): # mm.day, FAO-56 Penman-Monteith
     es = (esat(tmin) + esat(tmax)) / 2
     ea = hum * es
     vpd = np.maximum(es-ea, 0)
     delta = 4098 * es / (temp+237.3)**2         # slope of es(T), kPa/°C
     gamma = 0.0658                              # kPa/°C at Lyon-Bron ~200 m
     Rso = (0.75 + 2e-5*alt) * extraRad(day, lat)
-    Rn = (1 - albedo)*ghi - 4.903e-9*((tmax+273.16)**4 + (tmin+273.16)**4)/2 * (0.34 - 0.14*np.sqrt(ea)) * (1.35*np.minimum(ghi/Rso,1) - 0.35)
+    Rn = (1 - albedo)*irr - 4.903e-9*((tmax+273.16)**4 + (tmin+273.16)**4)/2 * (0.34 - 0.14*np.sqrt(ea)) * (1.35*np.minimum(ghi/Rso,1) - 0.35)
     return np.maximum((0.408*delta*Rn + gamma*(900/(temp+273))*wsu2*vpd) / (delta + gamma*(1+0.34*wsu2)), 0 )
