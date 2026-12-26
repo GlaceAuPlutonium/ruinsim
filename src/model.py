@@ -1,6 +1,7 @@
 import numpy as np
 
-from params import *  # pyright: ignore[reportWildcardImportFromLibrary]
+from params import *
+from solar import faceNormal  # pyright: ignore[reportWildcardImportFromLibrary]
 
 _a = np.log(2) / np.log((MOSS_T_MAX - MOSS_T_MIN) / (MOSS_T_OPT - MOSS_T_MIN)) # for cardinalTemp
 
@@ -62,3 +63,13 @@ def cardinalTemp(temp):
     x = np.clip(temp - MOSS_T_MIN, 0, MOSS_T_MAX - MOSS_T_MIN)
     f = (2 * x**_a * (MOSS_T_OPT - MOSS_T_MIN)**_a - x**(2*_a)) / (MOSS_T_OPT - MOSS_T_MIN)**(2*_a)
     return np.clip(f, 0, 1)
+
+def faceRain(rain, ws, wd, az_deg, alt_deg, k=0.2):
+    e, n, up = faceNormal(az_deg, alt_deg)
+    toward = np.cos(np.radians(wd) - np.arctan2(e, n))   # wd = where wind comes FROM
+    return rain * (max(up, 0) + k * ws * np.hypot(e, n) * np.maximum(toward, 0))
+
+def rainExposure(alt_deg):
+    if alt_deg < -1 :
+        return 0.0
+    return min(1.0, max(np.sin(np.radians(alt_deg)), 0) + WALL_RAIN)

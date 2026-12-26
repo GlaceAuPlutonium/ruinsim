@@ -6,7 +6,7 @@ import numpy as np
 from climate import DAYS_PER_YEAR, evap_et0, genClimate
 from export import CHANNELS, exportAtlas, exportMaps, exportPacked
 from materials import gridDims, loadMaterial
-from model import posTemp_frac, step
+from model import faceRain, posTemp_frac, rainExposure, step
 from render import LiveView, plotHistory
 from scene import loadScene
 from seed import (
@@ -33,6 +33,7 @@ def simulateFace(face, res, n_days, clim, live=False):
     mat = loadMaterial(face.material, rng_tex, n_rows, n_cols, cell_h, cell_w)
 
     irr = faceIrradiance(clim["ghi"], face.az_deg, face.alt_deg, scene.site.latitude)
+    face_rain = clim["rain"] * rainExposure(face.alt_deg)
 
     evap = evap_et0(np.arange(n_days), clim["temp"], clim["tmin"], clim["tmax"], clim["hum"], clim["ghi"], irr, clim["ws"] * 4.87 / np.log(67.8 * 10 - 5.42), mat.albedo_fresh, scene.site.latitude, scene.site.altitude) * posTemp_frac(clim["tmin"], clim["tmax"])
 
@@ -43,7 +44,7 @@ def simulateFace(face, res, n_days, clim, live=False):
     view = LiveView(water, moss, soil, mat.porosity) if live else None
 
     for t in range(n_days):
-        water, wet_frac, water_memory, moss, soil = step(mat, clim["rain"][t], evap[t], clim["temp"][t], clim["hum"][t], irr[t], water, water_memory, moss, soil, rng_bio)
+        water, wet_frac, water_memory, moss, soil = step(mat, face_rain[t], evap[t], clim["temp"][t], clim["hum"][t], irr[t], water, water_memory, moss, soil, rng_bio)
         moss_mean[t]=moss.mean()
         soil_mean[t]=soil.mean()
         if view and t % 360 == 0:
@@ -54,14 +55,14 @@ def simulateFace(face, res, n_days, clim, live=False):
     return hist, maps
 
 
-YEARS = 20
+YEARS = 15
 
 scene = loadScene()
 n_days = DAYS_PER_YEAR * YEARS
 
 rain, pH, temp, tmin, tmax, hum, ghi, ws, wd = genClimate(n_days, rng_weather, rng_ph, rng_temp, rng_dtr, rng_hum, rng_sun, rng_ws, scene.site.latitude)
 
-clim = {"rain": rain, "temp": temp, "tmin": tmin, "tmax": tmax, "hum": hum, "ghi": ghi, "ws": ws}
+clim = {"rain": rain, "temp": temp, "tmin": tmin, "tmax": tmax, "hum": hum, "ghi": ghi, "ws": ws, "wd": wd }
 
 results = {}
 objects = {}    # object id -> {facing: maps}
