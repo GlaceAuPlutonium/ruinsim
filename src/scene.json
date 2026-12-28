@@ -98,6 +98,545 @@
 							}
 						}
 					]
+				},
+				{
+					"id": "pillar",
+					"faces": [
+						{
+							"id": "face1",
+							"facing": "01",
+							"length": 0.5,
+							"width": 2.75,
+							"material": "concrete",
+							"az_deg": 0,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build1/pillar/face1_sun.npy",
+								"rain": "maps/build1/pillar/face1_rain.npy"
+							}
+						},
+						{
+							"id": "face2",
+							"facing": "00",
+							"length": 0.5,
+							"width": 2.75,
+							"material": "concrete",
+							"az_deg": 180,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build1/pillar/face2_sun.npy",
+								"rain": "maps/build1/pillar/face2_rain.npy"
+							}
+						},
+						{
+							"id": "face3",
+							"facing": "11",
+							"length": 0.5,
+							"width": 2.75,
+							"material": "concrete",
+							"az_deg": 90,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build1/pillar/face3_sun.npy",
+								"rain": "maps/build1/pillar/face3_rain.npy"
+							}
+						},
+						{
+							"id": "face4",
+							"facing": "10",
+							"length": 0.5,
+							"width": 2.75,
+							"material": "concrete",
+							"az_deg": -90,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build1/pillar/face4_sun.npy",
+								"rain": "maps/build1/pillar/face4_rain.npy"
+							}
+						},
+						{
+							"id": "face5",
+							"facing": "21",
+							"length": 0.5,
+							"width": 0.5,
+							"material": "concrete",
+							"az_deg": 0,
+							"alt_deg": 90,
+							"maps":
+							{
+								"sun": "maps/build1/pillar/face5_sun.npy",
+								"rain": "maps/build1/pillar/face5_rain.npy"
+							}
+						},
+						{
+							"id": "face6",
+							"facing": "20",
+							"length": 0.5,
+							"width": 0.5,
+							"material": "concrete",
+							"az_deg": 0,
+							"alt_deg": -90,
+							"maps":
+							{
+								"sun": "maps/build1/pillar/face6_sun.npy",
+								"rain": "maps/build1/pillar/face6_rain.npy"
+							}
+						}
+					]
+				},
+				{
+					"id": "slab",
+					"faces": [
+						{
+							"id": "face1",
+							"facing": "01",
+							"length": 1.75,
+							"width": 0.25,
+							"material": "concrete",
+							"az_deg": 0,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build1/slab/face1_sun.npy",
+								"rain": "maps/build1/slab/face1_rain.npy"
+							}
+						},
+						{
+							"id": "face2",
+							"facing": "00",
+							"length": 1.75,
+							"width": 0.25,
+							"material": "concrete",
+							"az_deg": 180,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build1/slab/face2_sun.npy",
+								"rain": "maps/build1/slab/face2_rain.npy"
+							}
+						},
+						{
+							"id": "face3",
+							"facing": "11",
+							"length": 3.12,
+							"width": 0.25,
+							"material": "concrete",
+							"az_deg": 90,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build1/slab/face3_sun.npy",
+								"rain": "maps/build1/slab/face3_rain.npy"
+							}
+						},
+						{
+							"id": "face4",
+							"facing": "10",
+							"length": 3.12,
+							"width": 0.25,
+							"material": "concrete",
+							"az_deg": -90,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build1/slab/face4_sun.npy",
+								"rain": "maps/build1/slab/face4_rain.npy"
+							}
+						},
+						{
+							"id": "face5",
+							"facing": "21",
+							"length": 3.12,
+							"width": 1.75,
+							"material": "concrete",
+							"az_deg": 0,
+							"alt_deg": 90,
+							"maps":
+							{
+								"sun": "maps/build1/slab/face5_sun.npy",
+								"rain": "maps/build1/slab/face5_rain.npy"
+							}
+						},
+						{
+							"id": "face6",
+							"facing": "20",
+							"length": 3.12,
+							"width": 1.75,
+							"material": "concrete",
+							"az_deg": 0,
+							"alt_deg": -90,
+							"maps":
+							{
+								"sun": "maps/build1/slab/face6_sun.npy",
+								"rain": "maps/build1/slab/face6_rain.npy"
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "build2",
+			"objects": [
+				{
+					"id": "overhang",
+					"faces": [
+						{
+							"id": "face1",
+							"facing": "01",
+							"length": 2.81,
+							"width": 1.22,
+							"material": "concrete",
+							"az_deg": -90,
+							"alt_deg": -60,
+							"maps":
+							{
+								"sun": "maps/build2/overhang/face1_sun.npy",
+								"rain": "maps/build2/overhang/face1_rain.npy"
+							}
+						},
+						{
+							"id": "face2",
+							"facing": "00",
+							"length": 2.81,
+							"width": 1.22,
+							"material": "concrete",
+							"az_deg": 90,
+							"alt_deg": 60,
+							"maps":
+							{
+								"sun": "maps/build2/overhang/face2_sun.npy",
+								"rain": "maps/build2/overhang/face2_rain.npy"
+							}
+						},
+						{
+							"id": "face3",
+							"facing": "11",
+							"length": 0.25,
+							"width": 1.22,
+							"material": "concrete",
+							"az_deg": 0,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build2/overhang/face3_sun.npy",
+								"rain": "maps/build2/overhang/face3_rain.npy"
+							}
+						},
+						{
+							"id": "face4",
+							"facing": "10",
+							"length": 0.25,
+							"width": 1.22,
+							"material": "concrete",
+							"az_deg": -180,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build2/overhang/face4_sun.npy",
+								"rain": "maps/build2/overhang/face4_rain.npy"
+							}
+						},
+						{
+							"id": "face5",
+							"facing": "21",
+							"length": 0.25,
+							"width": 2.81,
+							"material": "concrete",
+							"az_deg": -90,
+							"alt_deg": 30,
+							"maps":
+							{
+								"sun": "maps/build2/overhang/face5_sun.npy",
+								"rain": "maps/build2/overhang/face5_rain.npy"
+							}
+						},
+						{
+							"id": "face6",
+							"facing": "20",
+							"length": 0.25,
+							"width": 2.81,
+							"material": "concrete",
+							"az_deg": 90,
+							"alt_deg": -30,
+							"maps":
+							{
+								"sun": "maps/build2/overhang/face6_sun.npy",
+								"rain": "maps/build2/overhang/face6_rain.npy"
+							}
+						}
+					]
+				},
+				{
+					"id": "smallwall",
+					"faces": [
+						{
+							"id": "face1",
+							"facing": "01",
+							"length": 2.25,
+							"width": 0.75,
+							"material": "concrete",
+							"az_deg": 0,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build2/smallwall/face1_sun.npy",
+								"rain": "maps/build2/smallwall/face1_rain.npy"
+							}
+						},
+						{
+							"id": "face2",
+							"facing": "00",
+							"length": 2.25,
+							"width": 0.75,
+							"material": "concrete",
+							"az_deg": 180,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build2/smallwall/face2_sun.npy",
+								"rain": "maps/build2/smallwall/face2_rain.npy"
+							}
+						},
+						{
+							"id": "face3",
+							"facing": "11",
+							"length": 0.25,
+							"width": 0.75,
+							"material": "concrete",
+							"az_deg": 90,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build2/smallwall/face3_sun.npy",
+								"rain": "maps/build2/smallwall/face3_rain.npy"
+							}
+						},
+						{
+							"id": "face4",
+							"facing": "10",
+							"length": 0.25,
+							"width": 0.75,
+							"material": "concrete",
+							"az_deg": -90,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build2/smallwall/face4_sun.npy",
+								"rain": "maps/build2/smallwall/face4_rain.npy"
+							}
+						},
+						{
+							"id": "face5",
+							"facing": "21",
+							"length": 0.25,
+							"width": 2.25,
+							"material": "concrete",
+							"az_deg": 0,
+							"alt_deg": 90,
+							"maps":
+							{
+								"sun": "maps/build2/smallwall/face5_sun.npy",
+								"rain": "maps/build2/smallwall/face5_rain.npy"
+							}
+						},
+						{
+							"id": "face6",
+							"facing": "20",
+							"length": 0.25,
+							"width": 2.25,
+							"material": "concrete",
+							"az_deg": 0,
+							"alt_deg": -90,
+							"maps":
+							{
+								"sun": "maps/build2/smallwall/face6_sun.npy",
+								"rain": "maps/build2/smallwall/face6_rain.npy"
+							}
+						}
+					]
+				},
+				{
+					"id": "wall",
+					"faces": [
+						{
+							"id": "face1",
+							"facing": "01",
+							"length": 2.81,
+							"width": 2.44,
+							"material": "concrete",
+							"az_deg": -90,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build2/wall/face1_sun.npy",
+								"rain": "maps/build2/wall/face1_rain.npy"
+							}
+						},
+						{
+							"id": "face2",
+							"facing": "00",
+							"length": 2.81,
+							"width": 2.44,
+							"material": "concrete",
+							"az_deg": 90,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build2/wall/face2_sun.npy",
+								"rain": "maps/build2/wall/face2_rain.npy"
+							}
+						},
+						{
+							"id": "face3",
+							"facing": "11",
+							"length": 0.25,
+							"width": 2.44,
+							"material": "concrete",
+							"az_deg": 0,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build2/wall/face3_sun.npy",
+								"rain": "maps/build2/wall/face3_rain.npy"
+							}
+						},
+						{
+							"id": "face4",
+							"facing": "10",
+							"length": 0.25,
+							"width": 2.44,
+							"material": "concrete",
+							"az_deg": -180,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build2/wall/face4_sun.npy",
+								"rain": "maps/build2/wall/face4_rain.npy"
+							}
+						},
+						{
+							"id": "face5",
+							"facing": "21",
+							"length": 0.25,
+							"width": 2.81,
+							"material": "concrete",
+							"az_deg": 49.14,
+							"alt_deg": 90,
+							"maps":
+							{
+								"sun": "maps/build2/wall/face5_sun.npy",
+								"rain": "maps/build2/wall/face5_rain.npy"
+							}
+						},
+						{
+							"id": "face6",
+							"facing": "20",
+							"length": 0.25,
+							"width": 2.81,
+							"material": "concrete",
+							"az_deg": -130.86,
+							"alt_deg": -90,
+							"maps":
+							{
+								"sun": "maps/build2/wall/face6_sun.npy",
+								"rain": "maps/build2/wall/face6_rain.npy"
+							}
+						}
+					]
+				},
+				{
+					"id": "wall45",
+					"faces": [
+						{
+							"id": "face1",
+							"facing": "01",
+							"length": 2.81,
+							"width": 2.44,
+							"material": "concrete",
+							"az_deg": -40,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build2/wall45/face1_sun.npy",
+								"rain": "maps/build2/wall45/face1_rain.npy"
+							}
+						},
+						{
+							"id": "face2",
+							"facing": "00",
+							"length": 2.81,
+							"width": 2.44,
+							"material": "concrete",
+							"az_deg": 140,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build2/wall45/face2_sun.npy",
+								"rain": "maps/build2/wall45/face2_rain.npy"
+							}
+						},
+						{
+							"id": "face3",
+							"facing": "11",
+							"length": 0.25,
+							"width": 2.44,
+							"material": "concrete",
+							"az_deg": 50,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build2/wall45/face3_sun.npy",
+								"rain": "maps/build2/wall45/face3_rain.npy"
+							}
+						},
+						{
+							"id": "face4",
+							"facing": "10",
+							"length": 0.25,
+							"width": 2.44,
+							"material": "concrete",
+							"az_deg": -130,
+							"alt_deg": 0,
+							"maps":
+							{
+								"sun": "maps/build2/wall45/face4_sun.npy",
+								"rain": "maps/build2/wall45/face4_rain.npy"
+							}
+						},
+						{
+							"id": "face5",
+							"facing": "21",
+							"length": 0.25,
+							"width": 2.81,
+							"material": "concrete",
+							"az_deg": -3.69,
+							"alt_deg": 90,
+							"maps":
+							{
+								"sun": "maps/build2/wall45/face5_sun.npy",
+								"rain": "maps/build2/wall45/face5_rain.npy"
+							}
+						},
+						{
+							"id": "face6",
+							"facing": "20",
+							"length": 0.25,
+							"width": 2.81,
+							"material": "concrete",
+							"az_deg": 176.31,
+							"alt_deg": -90,
+							"maps":
+							{
+								"sun": "maps/build2/wall45/face6_sun.npy",
+								"rain": "maps/build2/wall45/face6_rain.npy"
+							}
+						}
+					]
 				}
 			]
 		}

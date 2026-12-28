@@ -1,9 +1,9 @@
 import numpy as np
 
 from climate import DAYS_PER_YEAR, extraRad, sunsetHourAngle
+from params import GROUND_ALBEDO
 
 NORTH_AZ = 0
-GROUND_ALBEDO = 0.2
 
 def faceNormal(az_deg, alt_deg):
     az, alt = np.radians(az_deg - NORTH_AZ), np.radians(alt_deg)

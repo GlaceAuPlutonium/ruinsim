@@ -22,8 +22,8 @@ def step(mat, rain, evap, temp, hum, ghi, w, mem, m, soil, rng_bio):
     w = np.maximum(w - evap_cell, 0)
 
     f_T = cardinalTemp(temp)     # 0-1
-    f_hum = VAPOR_EFF * np.clip((hum - HUM_ACT_RH) / (HUM_SAT_RH - HUM_ACT_RH), 0, 1)
-    f_light = np.clip(ghi / GHI_SAT, 0, 1)     # maybe use (ghi/GHI_SAT + K), K in [1;1.5] instead
+    f_hum = VAPOR_EFF * max(0.0, min((hum - HUM_ACT_RH) / (HUM_SAT_RH - HUM_ACT_RH), 1.0))
+    f_light = max(0.0, min(ghi / GHI_SAT, 1.0))     # maybe use (ghi/GHI_SAT + K), K in [1;1.5] instead
     active = np.maximum(wet_frac, f_hum) * f_T * f_light
 
     mem = mem + MEMORY * (wet_frac - mem)
@@ -41,7 +41,7 @@ def step(mat, rain, evap, temp, hum, ghi, w, mem, m, soil, rng_bio):
         m = np.clip(m + growth - dieback, 0, 1)
 
         pressure = np.clip(m + nearby_moss, 0, 1)
-        wash = mat.wash_coef * runoff ** mat.wash_exp * (1 - pressure)
+        wash = mat.wash_coef * runoff ** mat.wash_exp * (1 - pressure) if runoff.any() else 0.
         soil = soil + mat.soil_build * pressure * (1 - soil) - wash
         soil = np.clip(soil, 0, 1)
 
@@ -51,18 +51,27 @@ def step(mat, rain, evap, temp, hum, ghi, w, mem, m, soil, rng_bio):
 # ----- side functions -----
 
 def neighborSum(a):
-    p = np.pad(a, 1, mode="edge")
-    return p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]
+    s = np.zeros_like(a)
+    s[:-1, :] += a[1:, :]
+    s[1:, :]  += a[:-1, :]
+    s[:, :-1] += a[:, 1:]
+    s[:, 1:]  += a[:, :-1]
+
+    # Replicate mode="edge" padding by adding the boundary to itself
+    s[0, :]  += a[0, :]
+    s[-1, :] += a[-1, :]
+    s[:, 0]  += a[:, 0]
+    s[:, -1] += a[:, -1]
+    return s
 
 def posTemp_frac(tmin, tmax): # fraction of the day surface is above 0°C
     k = np.clip((tmin + tmax) / (tmax - tmin), -1, 1)
     return 0.5 + np.arcsin(k) / np.pi
 
 def cardinalTemp(temp):
-    # Wang & Engel (1998) beta function: f(Tmin)=f(Tmax)=0, f(Topt)=1, peak exactly at Topt
-    x = np.clip(temp - MOSS_T_MIN, 0, MOSS_T_MAX - MOSS_T_MIN)
+    x = max(0.0, min(temp - MOSS_T_MIN, MOSS_T_MAX - MOSS_T_MIN))
     f = (2 * x**_a * (MOSS_T_OPT - MOSS_T_MIN)**_a - x**(2*_a)) / (MOSS_T_OPT - MOSS_T_MIN)**(2*_a)
-    return np.clip(f, 0, 1)
+    return max(0.0, min(f, 1.0))
 
 def faceRain(rain, ws, wd, az_deg, alt_deg, k=0.2):
     e, n, up = faceNormal(az_deg, alt_deg)

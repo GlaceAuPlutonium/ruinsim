@@ -1,4 +1,4 @@
-# Time damage simulation and rendering engine
+# Time damage simulation engine
 
 Simulating the damages of time on actual human structures, with real world data and realistic decay 🌿 🏢
 
@@ -11,31 +11,59 @@ I've always loved the The Last Of Us or Horizon Zero Dawn world aesthetic, build
 \
 That's the idea : Taking a normal building, passing it through an engine that simulates rain, weather, erosion, nature growing, materials deteriorating, structures failing and falling, etc.. and outputting a 3d environment you can explore and walk through.
 
-## How the program works (outdated, need to rewrite)
+## How the program works
 
-The simulation runs on a 100×100 grid (for now) representing a concrete slab, one step per day, for `YEARS` amount of years.
+This program only simulates decay, its output data is meant to be hooked into a game engine like Unreal Engine to be reconstructed in 3D. \
+An UE5 build to reconstruct the 3D scene is being developped, source code not shared for now.
 
-1. `climate.py` pre-computes the full climate hisotry before the simulation : wet/dry Markovdays with spell clustering, gamma-distributed rain amounts, temperature,humidity, radiation, wind, all based off Lyon-Bron 1991–2020 normals, plus FAO-56 Penman-Monteith evaporation.
-2. `model.py` builds the slab (a porosity map) and runs the daily chain:rain fills each cell's pore storage (capacity = pore depth × porosity, mm) → excess runs off → water spreads, evaporates (scaled by the frozen fraction of that day) → a slow wetness memory tracks how long cells stayed wet → moss grows on that memory → moss builds soil, soil raises capacity.
-3. `main.py` ties everything together : climate, model over N years, history, plots.
-4. `render.py` draws the live 2×2 live view window and the final history plot.
+The simulation runs on any 6-sided object, with their properties described in `scene.json`, one step per day, for `YEARS` amount of years.
 
-`params.py` holds the constants.
+1. `scene.py`, `materials.py` and `params.py` load their respective JSONs into the program. `scene.py` also loads the rainmap for each face.
+2. `climate.py` pre-computes the full climate history before the simulation : wet/dry Markovdays with spell clustering, gamma-distributed rain amounts, temperature, humidity, radiation, wind, all based off Lyon-Bron 1991–2020 normals, plus FAO-56 Penman-Monteith evaporation.
+3. `model.py` builds each face of each object (1 per CPU thread), runs the daily chain and store the face values as npz files. Also calls `solar.py` functions.
+4. `export.py` outputs an RGBA PNG texture map of each object, respectively moss, mem, soil and porosity channels.
+5. `main.py` ties everything together : climate, model over N years, export, multithreading, etc..
+6. `render.py` (debugging/development purposes only, currently unused) draws the live 2×2 live view window and the final history plot.
+
+`scene.json` holds the scene .. and object properties. \
+`materials.json` holds materials properties. \
+`params.json` holds parameters. \
+`solar.py` holds functions to determine local irradiance at a time of year, based of GHI, sun position and face orientation.
 
 ## Roadmap
 
-**Soon : it's 3D time**
-- Keep the simulation headless in Python (possibly Rust later) and feed the data to a separate renderer (Blender for very early tests, then UE5)
-- Get UE5 to send back heightmap before simulations by raycasting to deduce sun/shading maps, etc... Also AO and curvature maps, stuff like that
-- Try to reach this kind of setup : UE5 bakes scene → sends data to sim engine → engine does its magic → sends back data to UE5 as maps (and 3d states later) → UE5 reconstructs the decayed scene based off simulated maps
-- Once moss is good to go in 3d, add vines and other plants, then erosion, then materials wearout, stress and rupture (without FEM else computer kaboom)(opsec level hacker type of challenge)
+**Planned :**
+
+- QoL dev/testing UI with progressbar and UE5/Py parameters 
+- UE5 raycasts sun-shadow coverage maps
+- UE5 better concrete and moss materials
+- Accurate material pH and albedo evolution in time (prob diff eq.)
+- Material-dependent evap_et0()
+- Water pH changing on material contact
+- More realistic concrete wetting/drying ?
+- Material-aware moss growth model (materials.json being mostly ignored)
+- Correct wind direction model 
+- Wind-driven rain and (maybe ?) remove rainExposure()
+- Add shingle material
+- Add *visual* material weathering
+- Resolution scaling of SPREAD, MOSS_GROWTH and SPORE_CHANCE (if I ever feel like it)
+- Vapor in water memory (currently only tracks wet_frac)
+- Sublimation of frozen water
+- Weather-dependent moss death
+- Spore germination (not spawning) depending on RH, mem and other stuff
+- Slow constant dust/pollen/dirt/something deposition (whatever that means it was written on the todo list one day at 2am)
+- Dew (tried it, failed, vapor gate for now)
+- UE5 generates AO maps and curvature maps of objects
+- **Add physical erosion and weathering**
+- **Add vines and other plants/species ? Depending on environments/materials ?**
+- **Add materials wearout, stress and rupture** (without FEM else computer kaboom)
 - Optional additions later like snow, cracking by roots, etc...
 - Final goal is a chain of events such as roof leak → wood rot → partial collapse → skylight reaches new places → moss and young trees below → pretty :D
 
 **In a different timeline probably because it's so far away : real-world data and scaling**
 - First with a few real buildings and their surrounding terrain, classify materials and building parts
-- Replace monthyl table with real location-specific climate data
-- Actual real world building but that seems a bit far-stretched
+- Replace monthly table with real location-specific climate data (as a JSON file ?)
+- Actual real world building with procedural interiors but that seems a bit far-fetched
 
 ## Running it
 
@@ -52,5 +80,6 @@ uv run src/main.py
 You can run it manually, you need the following dependencies :
 - `numpy`
 - `matplotlib`
+- `Pillow`
 
 Using Python 3.15
